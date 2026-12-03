@@ -6,7 +6,7 @@ import argparse
 import datetime
 
 def cube(new_scan):
-    for i in range(100):
+    for i in range(200):
         new_scan.write(str(random.uniform(-50,50)) + "\t" + str(random.uniform(-50,50)) + "\t" + "100" + "\n")
         new_scan.write(str(random.uniform(-50,50)) + "\t" + str(random.uniform(-50,50)) + "\t" + "150" + "\n")
         new_scan.write(str(random.uniform(-50,50)) + "\t" + "-50" + "\t" + str(random.uniform(50, 150)) + "\n")
