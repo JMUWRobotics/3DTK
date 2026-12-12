@@ -96,6 +96,17 @@ jobs:
           apt-get install --yes --no-install-recommends gcc-9 g++-9
           echo "CC=/usr/bin/gcc-9" >> $GITHUB_ENV
           echo "CXX=/usr/bin/g++-9" >> $GITHUB_ENV
+      - name: Install GLFW 3.3 on Ubuntu Bionic
+        if: matrix.os == 'ubuntu:bionic'
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends cmake libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev wget tar
+          wget -q https://github.com/glfw/glfw/releases/download/3.3.9/glfw-3.3.9.tar.gz
+          tar -xf glfw-3.3.9.tar.gz
+          cmake -S glfw-3.3.9 -B glfw-build -DBUILD_SHARED_LIBS=ON DGLFW_BUILD_DOCS=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_EXAMPLES=OFF
+          cmake --build glfw-build -j
+          cmake --install glfw-build
+          ldconfig
       - name: Configure CMake (WITH_ROS)
         if: matrix.os == 'ubuntu:focal'
         run: |
