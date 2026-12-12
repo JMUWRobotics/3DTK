@@ -86,6 +86,16 @@ jobs:
         run: equivs-build doc/equivs/control.ubuntu.noble    
       - name: Install build dependencies
         run: apt-get install --yes --no-install-recommends ./3dtk-build-deps_1.0_all.deb
+      - name: Install new GCC on Ubuntu Bionic
+        if: matrix.os == 'ubuntu:bionic'
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends software-properties-common ca-certificates gnupg
+          add-apt-repository --yes ppa:ubuntu-toolchain-r/test
+          apt-get update
+          apt-get install --yes --no-install-recommends gcc-9 g++-9
+          echo "CC=/usr/bin/gcc-9" >> $GITHUB_ENV
+          echo "CXX=/usr/bin/g++-9" >> $GITHUB_ENV
       - name: Configure CMake (WITH_ROS)
         if: matrix.os == 'ubuntu:focal'
         run: |
