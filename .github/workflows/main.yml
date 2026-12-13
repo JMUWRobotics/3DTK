@@ -100,11 +100,14 @@ jobs:
         if: matrix.os == 'ubuntu:bionic'
         run: |
           apt-get update
-          apt-get install --yes --no-install-recommends cmake libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev git
+          apt-get install --yes --no-install-recommends cmake libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev git make
           git clone --branch 3.3.9 --depth 1 https://github.com/glfw/glfw.git glfw-3.3.9
-          cmake -S glfw-3.3.9 -B glfw-build -DBUILD_SHARED_LIBS=ON -DGLFW_BUILD_DOCS=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_EXAMPLES=OFF
-          cmake --build glfw-build -j
-          cmake --install glfw-build
+          mkdir -p glfw-build
+          cd glfw-build
+          cmake ../glfw-3.3.9 -DBUILD_SHARED_LIBS=ON -DGLFW_BUILD_DOCS=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_EXAMPLES=OFF
+          make -j
+          make install
+          cd ..
           ldconfig
       - name: Configure CMake (WITH_ROS)
         if: matrix.os == 'ubuntu:focal'
