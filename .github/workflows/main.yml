@@ -100,10 +100,9 @@ jobs:
         if: matrix.os == 'ubuntu:bionic'
         run: |
           apt-get update
-          apt-get install --yes --no-install-recommends cmake libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev wget tar
-          wget -q https://github.com/glfw/glfw/releases/download/3.3.9/glfw-3.3.9.tar.gz
-          tar -xf glfw-3.3.9.tar.gz
-          cmake -S glfw-3.3.9 -B glfw-build -DBUILD_SHARED_LIBS=ON DGLFW_BUILD_DOCS=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_EXAMPLES=OFF
+          apt-get install --yes --no-install-recommends cmake libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev git
+          git clone --branch 3.3.9 --depth 1 https://github.com/glfw/glfw.git glfw-3.3.9
+          cmake -S glfw-3.3.9 -B glfw-build -DBUILD_SHARED_LIBS=ON -DGLFW_BUILD_DOCS=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_EXAMPLES=OFF
           cmake --build glfw-build -j
           cmake --install glfw-build
           ldconfig
